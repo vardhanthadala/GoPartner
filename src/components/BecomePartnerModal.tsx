@@ -6,9 +6,15 @@ import {
   HiArrowRight,
   HiCheckBadge,
   HiCheckCircle,
+  HiOutlineCreditCard,
+  HiOutlineIdentification,
+  HiOutlineMapPin,
+  HiOutlinePhone,
   HiOutlineShieldCheck,
+  HiOutlineUser,
 } from "react-icons/hi2";
 import { FiCheck, FiX } from "react-icons/fi";
+import { CustomSelect } from "./ui/CustomSelect";
 import {
   PARTNER_CONSENT_CLAUSES,
   PartnerGender,
@@ -20,6 +26,22 @@ interface BecomePartnerModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const CITY_OPTIONS = [
+  { value: "Bengaluru", label: "Bengaluru", meta: "BLR" },
+  { value: "Mumbai", label: "Mumbai", meta: "BOM" },
+  { value: "Delhi NCR", label: "Delhi NCR", meta: "DEL" },
+  { value: "Hyderabad", label: "Hyderabad", meta: "HYD" },
+  { value: "Pune", label: "Pune", meta: "PUN" },
+  { value: "Chennai", label: "Chennai", meta: "MAA" },
+];
+
+const ID_TYPE_OPTIONS = [
+  { value: "Aadhaar", label: "Aadhaar Card", badge: "DigiLocker / UIDAI" },
+  { value: "PAN", label: "PAN Card", badge: "Income Tax ID" },
+  { value: "Driving License", label: "Driving License", badge: "RTO Verified" },
+  { value: "Passport", label: "Passport", badge: "Gov Issued" },
+];
 
 export function BecomePartnerModal({
   isOpen,
@@ -186,13 +208,16 @@ export function BecomePartnerModal({
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Full Legal Name
                   </label>
-                  <input
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="As on Gov ID"
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <HiOutlineUser className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                    <input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="As on Gov ID"
+                      className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
@@ -204,7 +229,7 @@ export function BecomePartnerModal({
                     max={65}
                     value={age}
                     onChange={(e) => setAge(e.target.value)}
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
+                    className="w-full rounded-2xl border border-[#DED8CC] bg-white px-4 py-2.5 font-mono-num text-sm text-[#151513] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
                   />
                 </div>
               </div>
@@ -214,42 +239,42 @@ export function BecomePartnerModal({
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     City
                   </label>
-                  <select
+                  <CustomSelect
+                    ariaLabel="City"
                     value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
-                  >
-                    <option>Bengaluru</option>
-                    <option>Mumbai</option>
-                    <option>Delhi NCR</option>
-                    <option>Hyderabad</option>
-                    <option>Pune</option>
-                    <option>Chennai</option>
-                  </select>
+                    options={CITY_OPTIONS}
+                    onChange={setCity}
+                  />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Neighborhood
                   </label>
-                  <input
-                    type="text"
-                    value={area}
-                    onChange={(e) => setArea(e.target.value)}
-                    placeholder="e.g., Koramangala"
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <HiOutlineMapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                    <input
+                      type="text"
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
+                      placeholder="e.g., Koramangala"
+                      className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Mobile Number
                   </label>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="10-digit mobile"
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <HiOutlinePhone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="10-digit mobile"
+                      className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -262,7 +287,7 @@ export function BecomePartnerModal({
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Share what kind of hangs you're great at (movies, coffee chats, concerts, board games)..."
-                  className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
+                  className="w-full resize-none rounded-2xl border border-[#DED8CC] bg-white px-4 py-3 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
                 />
               </div>
             </div>
@@ -306,51 +331,56 @@ export function BecomePartnerModal({
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     18+ KYC Document
                   </label>
-                  <select
+                  <CustomSelect
+                    ariaLabel="18+ KYC Document"
                     value={idType}
-                    onChange={(e) =>
+                    options={ID_TYPE_OPTIONS}
+                    dropUp
+                    onChange={(val) =>
                       setIdType(
-                        e.target.value as
+                        val as
                           | "Aadhaar"
                           | "PAN"
                           | "Driving License"
                           | "Passport"
                       )
                     }
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
-                  >
-                    <option>Aadhaar</option>
-                    <option>PAN</option>
-                    <option>Driving License</option>
-                    <option>Passport</option>
-                  </select>
+                  />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     ID Last 4 Digits
                   </label>
-                  <input
-                    type="text"
-                    maxLength={4}
-                    value={idLast4}
-                    onChange={(e) =>
-                      setIdLast4(e.target.value.replace(/\D/g, "").slice(0, 4))
-                    }
-                    placeholder="e.g., 4821"
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 font-mono-num text-sm focus:border-[#151513] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <HiOutlineIdentification className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                    <input
+                      type="text"
+                      maxLength={4}
+                      value={idLast4}
+                      onChange={(e) =>
+                        setIdLast4(
+                          e.target.value.replace(/\D/g, "").slice(0, 4)
+                        )
+                      }
+                      placeholder="e.g., 4821"
+                      className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-4 font-mono-num text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Payout UPI ID
                   </label>
-                  <input
-                    type="text"
-                    value={upiId}
-                    onChange={(e) => setUpiId(e.target.value)}
-                    placeholder="name@okicici"
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm focus:border-[#151513] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <HiOutlineCreditCard className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                    <input
+                      type="text"
+                      value={upiId}
+                      onChange={(e) => setUpiId(e.target.value)}
+                      placeholder="name@okicici"
+                      className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#E6DFFF]/70 focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

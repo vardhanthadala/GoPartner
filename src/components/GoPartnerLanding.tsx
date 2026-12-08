@@ -19,7 +19,9 @@ import {
   HiOutlineShieldExclamation,
   HiSparkles,
 } from "react-icons/hi2";
-import { FiCheck, FiChevronDown, FiSearch } from "react-icons/fi";
+import { FiCheck, FiChevronDown, FiSearch, FiX } from "react-icons/fi";
+import { CustomSelect } from "./ui/CustomSelect";
+import { CustomRangeSlider } from "./ui/CustomControls";
 import {
   FAQS,
   PARTNERS,
@@ -113,6 +115,18 @@ export function GoPartnerLanding() {
       SERVICES[0]
     );
   }, [filteredServices, activeServiceId]);
+
+  const serviceSelectOptions = useMemo(
+    () =>
+      SERVICES.map((srv) => ({
+        value: srv.id,
+        label: srv.title,
+        badge: `${srv.durationLabel} · ${srv.moodLabel}`,
+        meta: `₹${srv.priceInr.toLocaleString("en-IN")}`,
+        imageUrl: srv.imageUrl,
+      })),
+    []
+  );
 
   const visiblePartners = useMemo(() => {
     if (partnerFilter === "Any") return PARTNERS;
@@ -301,19 +315,15 @@ export function GoPartnerLanding() {
                       </div>
                     </div>
 
-                    <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
-                      <select
-                        aria-label="Pick an activity"
+                    <div className="mt-3 flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
+                      <CustomSelect
+                        ariaLabel="Pick an activity"
                         value={heroServiceId}
-                        onChange={(e) => setHeroServiceId(e.target.value)}
-                        className="min-w-0 w-full flex-1 rounded-2xl border border-[#E5E0D5] bg-[#FAF8F5] px-3 py-2.5 text-xs font-medium text-[#151513] focus:border-[#151513] focus:outline-none sm:px-3.5 sm:text-sm"
-                      >
-                        {SERVICES.map((srv) => (
-                          <option key={srv.id} value={srv.id}>
-                            {srv.title} · ₹{srv.priceInr} ({srv.durationLabel})
-                          </option>
-                        ))}
-                      </select>
+                        options={serviceSelectOptions}
+                        onChange={setHeroServiceId}
+                        className="flex-1"
+                        triggerClassName="bg-[#FAF8F5] py-2.5"
+                      />
                       <motion.button
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.97 }}
@@ -431,15 +441,25 @@ export function GoPartnerLanding() {
                   </h2>
                 </div>
 
-                <div className="relative w-full md:w-64 2xl:w-80">
-                  <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                <div className="relative w-full md:w-72 2xl:w-84">
+                  <FiSearch className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter 16 plans..."
-                    className="w-full rounded-full border border-[#E5E0D5] bg-[#FAF8F5] py-2.5 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#8C8A82] focus:border-[#151513] focus:outline-none"
+                    className="w-full rounded-full border border-[#DED8CC] bg-[#FAF8F5] py-2.5 pl-10 pr-9 text-sm text-[#151513] placeholder:text-[#8C8A82] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:bg-white focus:ring-4 focus:ring-[#C4F567]/35 focus:outline-none"
                   />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Clear search"
+                      className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-[#E5E0D5] p-1 text-[#151513] hover:bg-[#151513] hover:text-white"
+                    >
+                      <FiX className="h-3 w-3" />
+                    </button>
+                  )}
                 </div>
               </motion.div>
 
@@ -1013,14 +1033,12 @@ export function GoPartnerLanding() {
                     </div>
                   </div>
 
-                  <input
-                    type="range"
+                  <CustomRangeSlider
                     min={1}
                     max={12}
                     value={hangsPerWeek}
-                    onChange={(e) => setHangsPerWeek(Number(e.target.value))}
-                    aria-label="Hangs per week"
-                    className="mt-4 w-full accent-[#151513]"
+                    onChange={setHangsPerWeek}
+                    ariaLabel="Hangs per week"
                   />
 
                   <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-[#E5E0D5] pt-3">

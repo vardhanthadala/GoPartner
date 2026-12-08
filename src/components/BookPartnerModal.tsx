@@ -9,10 +9,14 @@ import {
   HiOutlineClock,
   HiOutlineLockClosed,
   HiOutlineMapPin,
+  HiOutlinePhone,
   HiOutlineShieldCheck,
+  HiOutlineUser,
   HiSparkles,
 } from "react-icons/hi2";
 import { FiCheck, FiX } from "react-icons/fi";
+import { CustomSelect } from "./ui/CustomSelect";
+import { CustomDatePicker, CustomTimePicker } from "./ui/CustomControls";
 import {
   CLIENT_CONSENT_CLAUSES,
   PARTNERS,
@@ -80,6 +84,18 @@ export function BookPartnerModal({
   const [error, setError] = useState<string | null>(null);
   const [confirmedBooking, setConfirmedBooking] =
     useState<BookingRecord | null>(null);
+
+  const serviceOptions = useMemo(
+    () =>
+      SERVICES.map((srv) => ({
+        value: srv.id,
+        label: srv.title,
+        badge: `${srv.durationLabel} · ${srv.category}`,
+        meta: `₹${srv.priceInr.toLocaleString("en-IN")}`,
+        imageUrl: srv.imageUrl,
+      })),
+    []
+  );
 
   const selectedService = useMemo(
     () => SERVICES.find((s) => s.id === serviceId) || SERVICES[0],
@@ -258,18 +274,13 @@ export function BookPartnerModal({
                 <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                   Select Service ({selectedService.durationLabel})
                 </label>
-                <select
+                <CustomSelect
+                  ariaLabel="Select Service"
                   value={selectedService.id}
-                  onChange={(e) => setServiceId(e.target.value)}
-                  className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-3 text-sm font-medium text-[#151513] focus:border-[#151513] focus:outline-none"
-                >
-                  {SERVICES.map((srv) => (
-                    <option key={srv.id} value={srv.id}>
-                      {srv.title} — ₹{srv.priceInr.toLocaleString("en-IN")} (
-                      {srv.durationLabel})
-                    </option>
-                  ))}
-                </select>
+                  options={serviceOptions}
+                  onChange={setServiceId}
+                  triggerClassName="py-3"
+                />
               </div>
 
               {/* Partner Cards */}
@@ -370,27 +381,23 @@ export function BookPartnerModal({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
+                  <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Preferred Date
                   </label>
-                  <input
-                    type="date"
+                  <CustomDatePicker
                     value={meetingDate}
-                    onChange={(e) => setMeetingDate(e.target.value)}
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm text-[#151513] focus:border-[#151513] focus:outline-none"
+                    onChange={setMeetingDate}
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
-                    Start Time
+                  <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
+                    Start Time Slot
                   </label>
-                  <input
-                    type="time"
+                  <CustomTimePicker
                     value={meetingTime}
-                    onChange={(e) => setMeetingTime(e.target.value)}
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm text-[#151513] focus:border-[#151513] focus:outline-none"
+                    onChange={setMeetingTime}
                   />
                 </div>
               </div>
@@ -400,20 +407,27 @@ export function BookPartnerModal({
                   <HiOutlineMapPin className="h-3.5 w-3.5 text-[#151513]" />
                   Public Venue Address (Mandatory)
                 </label>
-                <input
-                  type="text"
-                  value={publicVenue}
-                  onChange={(e) => setPublicVenue(e.target.value)}
-                  placeholder="e.g., Third Wave Coffee, 100 Feet Rd, Indiranagar"
-                  className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-3 text-sm text-[#151513] placeholder:text-[#9C9A92] focus:border-[#151513] focus:outline-none"
-                />
+                <div className="relative">
+                  <HiOutlineMapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                  <input
+                    type="text"
+                    value={publicVenue}
+                    onChange={(e) => setPublicVenue(e.target.value)}
+                    placeholder="e.g., Third Wave Coffee, 100 Feet Rd, Indiranagar"
+                    className="w-full rounded-2xl border border-[#DED8CC] bg-white py-3 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#C4F567]/35 focus:outline-none"
+                  />
+                </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {PUBLIC_VENUE_SUGGESTIONS.map((spot) => (
                     <button
                       key={spot}
                       type="button"
                       onClick={() => setPublicVenue(spot)}
-                      className="cursor-pointer rounded-full border border-[#E5E0D5] bg-white px-2.5 py-1 text-[11px] text-[#5F5E59] transition-colors hover:border-[#151513] hover:text-[#151513]"
+                      className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
+                        publicVenue === spot
+                          ? "border-[#151513] bg-[#C4F567] font-medium text-[#151513]"
+                          : "border-[#DED8CC] bg-white text-[#5F5E59] hover:border-[#151513] hover:text-[#151513]"
+                      }`}
                     >
                       + {spot}
                     </button>
@@ -434,7 +448,7 @@ export function BookPartnerModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g., Catching the 5:30 PM IMAX show + quick coffee before."
-                  className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm text-[#151513] placeholder:text-[#9C9A92] focus:border-[#151513] focus:outline-none"
+                  className="w-full resize-none rounded-2xl border border-[#DED8CC] bg-white px-4 py-3 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#C4F567]/35 focus:outline-none"
                 />
               </div>
             </div>
@@ -454,33 +468,43 @@ export function BookPartnerModal({
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Full Legal Name (18+ ID Match)
                   </label>
-                  <input
-                    type="text"
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    placeholder="e.g., Aarav Sharma"
-                    className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-4 py-2.5 text-sm text-[#151513] focus:border-[#151513] focus:outline-none"
-                  />
+                  <div className="relative">
+                    <HiOutlineUser className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                    <input
+                      type="text"
+                      value={clientName}
+                      onChange={(e) => setClientName(e.target.value)}
+                      placeholder="e.g., Aarav Sharma"
+                      className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#C4F567]/35 focus:outline-none"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#5F5E59]">
                     Mobile Number (OTP Consent)
                   </label>
                   <div className="flex flex-col gap-2 min-[380px]:flex-row">
-                    <input
-                      type="tel"
-                      value={clientPhone}
-                      onChange={(e) => {
-                        setClientPhone(e.target.value);
-                        setOtpVerified(false);
-                      }}
-                      placeholder="10-digit mobile"
-                      className="w-full rounded-2xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-sm text-[#151513] focus:border-[#151513] focus:outline-none"
-                    />
+                    <div className="relative flex-1">
+                      <HiOutlinePhone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8A82]" />
+                      <input
+                        type="tel"
+                        value={clientPhone}
+                        onChange={(e) => {
+                          setClientPhone(e.target.value);
+                          setOtpVerified(false);
+                        }}
+                        placeholder="10-digit mobile"
+                        className="w-full rounded-2xl border border-[#DED8CC] bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#151513] placeholder:text-[#9C9A92] transition-all hover:border-[#151513]/50 focus:border-[#151513] focus:ring-4 focus:ring-[#C4F567]/35 focus:outline-none"
+                      />
+                    </div>
                     <button
                       type="button"
                       onClick={handleSendOtp}
-                      className="cursor-pointer shrink-0 rounded-2xl border border-[#151513] bg-[#FFF2A6] px-3.5 py-2 text-xs font-medium text-[#151513] hover:bg-[#ffe970]"
+                      className={`cursor-pointer shrink-0 rounded-2xl border border-[#151513] px-3.5 py-2.5 text-xs font-medium text-[#151513] transition-colors ${
+                        otpVerified
+                          ? "bg-[#C4F567]"
+                          : "bg-[#FFF2A6] hover:bg-[#ffe970]"
+                      }`}
                     >
                       {otpVerified ? "Verified ✓" : "Verify OTP"}
                     </button>

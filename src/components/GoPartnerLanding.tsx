@@ -723,8 +723,8 @@ export function GoPartnerLanding() {
                         <span className="truncate rounded-full border border-[#151513]/15 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#151513] backdrop-blur-xs sm:px-3 sm:text-xs">
                           {partner.roleLabel} · {partner.city}
                         </span>
-                        <span className="shrink-0 rounded-full bg-[#FFF2A6] px-2.5 py-1 font-mono-num text-[11px] font-medium text-[#151513]">
-                          ★ {partner.rating}
+                        <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#FFF2A6] px-2.5 py-1 font-mono-num text-[11px] font-medium text-[#151513]">
+                          ★ {partner.rating.toFixed(1)}
                         </span>
                       </div>
 

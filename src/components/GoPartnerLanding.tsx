@@ -629,9 +629,12 @@ export function GoPartnerLanding() {
                               e.stopPropagation();
                               openBookWith({ serviceId: srv.id });
                             }}
-                            className="cursor-pointer shrink-0 rounded-full border border-[#151513]/20 bg-white px-3 py-1 text-[11px] font-medium text-[#151513] transition-colors hover:border-[#151513] hover:bg-[#C4F567]"
+                            className="group/book cursor-pointer inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#151513]/25 bg-white py-1 pl-3 pr-1.5 text-[11px] font-medium text-[#151513] transition-all hover:border-[#151513] hover:bg-[#C4F567]"
                           >
-                            Book →
+                            <span>Book</span>
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#151513] text-[#C4F567] transition-transform duration-200 group-hover/book:translate-x-0.5 group-hover/book:-translate-y-0.5">
+                              <HiArrowUpRight className="h-3 w-3" />
+                            </span>
                           </button>
                         </div>
                       </motion.div>
@@ -824,9 +827,10 @@ export function GoPartnerLanding() {
                   <div className="mt-6 flex flex-wrap gap-2.5">
                     <Link
                       href="/safety"
-                      className="rounded-full border border-[#151513] bg-white px-4 py-2 text-xs font-medium text-[#151513] hover:bg-[#FAF8F5]"
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-[#151513] bg-white px-4 py-2 text-xs font-medium text-[#151513] transition-colors hover:bg-[#FAF8F5]"
                     >
-                      Safety Protocol →
+                      <span>Safety Protocol</span>
+                      <HiArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </Link>
                     <Link
                       href="/terms"
